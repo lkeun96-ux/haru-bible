@@ -6,10 +6,11 @@ import { type BibleVerse } from '../data/bible';
 
 interface HomeTabProps {
     todayVerse: BibleVerse;
+    initialContent?: string;
     onSaveMeditation: (content: string) => void;
 }
 
-export const HomeTab = ({ todayVerse, onSaveMeditation }: HomeTabProps) => {
+export const HomeTab = ({ todayVerse, initialContent, onSaveMeditation }: HomeTabProps) => {
     return (
         <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -30,7 +31,10 @@ export const HomeTab = ({ todayVerse, onSaveMeditation }: HomeTabProps) => {
                     <VerseCard verse={todayVerse.verse} reference={todayVerse.reference} />
                 </div>
 
-                <MemoSection onSave={onSaveMeditation} />
+                <MemoSection
+                    initialContent={initialContent}
+                    onSave={onSaveMeditation}
+                />
             </div>
 
             <div className="h-4 w-full shrink-0" />

@@ -3,12 +3,13 @@ import { PenLine, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface MemoSectionProps {
+    initialContent?: string;
     onSave: (content: string) => void;
 }
 
-export const MemoSection = ({ onSave }: MemoSectionProps) => {
+export const MemoSection = ({ initialContent = '', onSave }: MemoSectionProps) => {
     const [isEditing, setIsEditing] = useState(false);
-    const [memo, setMemo] = useState('');
+    const [memo, setMemo] = useState(initialContent);
 
     const handleSave = () => {
         setIsEditing(false);

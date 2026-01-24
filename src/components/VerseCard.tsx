@@ -46,7 +46,7 @@ export const VerseCard = ({
 
                 <Bird className="w-8 h-8 text-deep-green/30 mb-6" />
 
-                <h1 className="text-2xl md:text-3xl font-serif leading-relaxed text-text-main mb-8 word-keep">
+                <h1 className="text-xl md:text-2xl font-serif leading-relaxed text-text-main mb-8 word-keep">
                     {verse}
                 </h1>
 
